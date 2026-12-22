@@ -50,7 +50,7 @@
 
 ### 方式一：直接下载（推荐）
 
-1. 打开本仓库的 [Releases](../../releases) 页面，下载最新 `CodexHost自动归档助手_v2.0_多行业模板.zip`；也可以直接下载仓库里的 [`release/CodexHost自动归档助手_v2.0_多行业模板.zip`](release/)。
+1. 打开本仓库的 [Releases](../../releases) 页面，下载最新 `CodexHost-Auto-Archive_v2.0_Windows.zip`（Release 附件）；也可以直接下载仓库 [`release/`](release/) 目录里的 `CodexHost自动归档助手_v2.0_多行业模板.zip`。
 2. 解压，得到唯一文件夹 `CodexHost自动归档助手/`，里面包含 `CodexHost自动归档助手.exe` 和 `使用说明.txt`。
 3. 双击 `CodexHost自动归档助手.exe`（会请求管理员权限，用于写计划任务和任务计划）。
 4. 在界面里：
