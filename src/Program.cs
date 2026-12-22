@@ -727,6 +727,13 @@ namespace CodexHostArchiveAssistant
             lblSub.AutoSize = true;
             lblSub.Location = new Point(24, 43);
             header.Controls.Add(lblSub);
+            Label lblCredit = new Label();
+            lblCredit.Text = "抖音：作者灵感大王AiGC";
+            lblCredit.ForeColor = Color.FromArgb(255, 208, 112);
+            lblCredit.Font = new Font("Microsoft YaHei UI", 9.5F, FontStyle.Bold);
+            lblCredit.AutoSize = true;
+            lblCredit.Location = new Point(796, 15);
+            header.Controls.Add(lblCredit);
             Controls.Add(header);
 
             GroupBox grp = new GroupBox();

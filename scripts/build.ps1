@@ -77,19 +77,26 @@ if (-not (Test-Path -LiteralPath $exePath)) { throw "编译未生成 exe：$exeP
 Write-Host ("OK: {0} ({1} bytes)" -f $exePath, (Get-Item -LiteralPath $exePath).Length)
 
 # 3) 制作发布 zip：解压后唯一根文件夹 CodexHost自动归档助手\，内含 exe 与使用说明.txt
-$stageRoot = Join-Path $repo "build\stage"
+$stageRoot = Join-Path $repo ("build\stage-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
 $stageDir = Join-Path $stageRoot "CodexHost自动归档助手"
-if (Test-Path -LiteralPath $stageRoot) { Remove-Item -LiteralPath $stageRoot -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
 Copy-Item -LiteralPath $exePath -Destination (Join-Path $stageDir $exeName)
 Copy-Item -LiteralPath (Join-Path $repo "docs\使用说明.txt") -Destination (Join-Path $stageDir "使用说明.txt")
 
 $zipName = "CodexHost自动归档助手_v2.0_多行业模板.zip"
 $zipPath = Join-Path $OutDir $zipName
-if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+if (Test-Path -LiteralPath $zipPath) {
+    # 某些 Windows 环境对同名 zip 删除/覆盖会延迟生效，先重命名移走旧包再生成新包
+    $oldDir = Join-Path $repo "build\old"
+    New-Item -ItemType Directory -Force -Path $oldDir | Out-Null
+    $oldPath = Join-Path $oldDir ($zipName + "." + (Get-Date -Format "yyyyMMddHHmmssfff") + ".bak")
+    [IO.File]::Move($zipPath, $oldPath)
+}
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($stageRoot, $zipPath, [IO.Compression.CompressionLevel]::Optimal, $false)
+try { [IO.Directory]::Delete($stageRoot, $true) } catch { }
+Get-ChildItem -LiteralPath $OutDir -Filter "CSC*.TMP" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
 Write-Host ("ZIP: {0} ({1} bytes)" -f $zipPath, (Get-Item -LiteralPath $zipPath).Length)
 Write-Host ("EXE SHA256: {0}" -f (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash)

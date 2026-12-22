@@ -1,5 +1,7 @@
 # CodexHost 自动归档助手（Windows 版）
 
+> 作者：**抖音：作者灵感大王AiGC**
+>
 > 给 CodexHost 群聊配一套**不烧 token**的后台自动归档、每日复盘、保活与定时开关机工具：选行业模板 → 一键部署 → 自动建目录、自动去重归档、自动复盘。
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows)
@@ -156,7 +158,6 @@ pwsh -File .\scripts\build.ps1
 
 ```text
 CodexHost-Auto-Archive/
-├─ .github/workflows/release.yml     # 打 tag 自动编译并发布 Release 的 CI
 ├─ docs/使用说明.txt                  # 详细中文使用说明（含 BIOS 设置步骤）
 ├─ release/                          # 预编译压缩包（可直接下载）
 ├─ scripts/build.ps1                 # 本地一键编译打包脚本
@@ -201,3 +202,9 @@ CodexHost-Auto-Archive/
 ## 许可
 
 本项目基于 [MIT License](LICENSE) 开源。
+
+---
+
+## 作者
+
+- 抖音：作者灵感大王AiGC
