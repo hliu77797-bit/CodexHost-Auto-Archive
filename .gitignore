@@ -1,0 +1,26 @@
+# 编译产物与临时文件
+dist/
+build/
+*.TMP
+CSC*.TMP
+*.exe
+*.pdb
+*.obj
+
+# 本地测试 / 运行状态
+*.log
+*.state.json
+test-workspace/
+_CodexTest*/
+
+# 系统与编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/
+.idea/
+.vscode/
+*.user
+
+# 不忽略 release/ 里用于直接下载的预编译压缩包
+!release/*.zip
